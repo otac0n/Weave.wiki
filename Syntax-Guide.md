@@ -1,7 +1,7 @@
 Template
 ========
 
-A Pegasus grammar consists of a text file with two sections, in order:
+A Weave template consists of a text file with two sections, in order:
 
 1. The settings.
 2. The template.
@@ -18,7 +18,8 @@ The setting's value begins after the whitespace following the setting name and e
 ### Supported settings
 
 * `@namespace` Specifies the namespace in which the parser class will be placed.  
-* `@accessibility` Specifies the accessibility of the generated class.  
+* `@accessibility` Specifies the accessibility of the generated method.  
+* `@static` Specifies whether or not the generated method will be static.  
 * `@model` Specifies the type of the subject (the "model") of the template.
 * `@classname` Specifies the name of the generated class.  
 * `@methodname` Specifies the name of the generated template method.
@@ -27,7 +28,8 @@ The setting's value begins after the whitespace following the setting name and e
 ### Combined Example
 
     @namespace MyProject
-    @classname Templates
+    @classname TextGenerator
+    @static false
     @accessibility internal
     @using System.Collections.Generic
     @using Foo = System.String
@@ -36,7 +38,7 @@ The setting's value begins after the whitespace following the setting name and e
 Template
 --------
 
-Templates are basically just text.  Any text except tags, which are surrounded by double curly braces, is parsed as plain text.
+Templates are basically just text.  Any text (except tags, which are surrounded by double curly braces) is parsed as plain text.
 
 So, this is a valid template:
 
@@ -49,8 +51,8 @@ So, this is a valid template:
 * `{{ code }}` Code tag
 * `{{if expr}}` If tag
 * `{{each a in expr}}` Each tag
-* `{{: expr }}` Echo tag (escaped)
-* `{{= expr }}` Echo tag (unescaped)
+* `{{: expr }}` Echo tag (encoded)
+* `{{= expr }}` Echo tag (unencoded)
 * `{{@Method expr}}` Render tag
 
 #### Code Tag
@@ -95,7 +97,7 @@ The echo tag renders the string value of an expression directly.
     {{: "Bar" }}
     {{= "Foo" }}
 
-The escaped and unescaped versions are identical, except that the escaped version additionally escapes the output (according to your settings) before rendering it.
+The encoded and unencoded versions are identical, except that the escaped version additionally escapes the output (according to your settings) before rendering it.
 
 #### Render tag
 
