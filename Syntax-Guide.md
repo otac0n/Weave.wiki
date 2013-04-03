@@ -17,13 +17,14 @@ The setting's value begins after the whitespace following the setting name and e
 
 ### Supported settings
 
-* `@namespace` Specifies the namespace in which the parser class will be placed.  
-* `@accessibility` Specifies the accessibility of the generated method.  
-* `@static` Specifies whether or not the generated method will be static.  
+* `@namespace` Specifies the namespace in which the parser class will be placed.
+* `@accessibility` Specifies the accessibility of the generated method.
+* `@static` Specifies whether or not the generated method will be static.
 * `@model` Specifies the type of the subject (the "model") of the template.
-* `@classname` Specifies the name of the generated class.  
+* `@classname` Specifies the name of the generated class.
 * `@methodname` Specifies the name of the generated template method.
-* `@using` Adds a using directive to the generated class file. (Multiple Allowed)  
+* `@using` Adds a using directive to the generated class file. (Multiple Allowed)
+* `@encode` Specifies an encoding method.  Enables encoded output using the encoded echo tag, `{{: }}`.
 
 ### Combined Example
 
@@ -97,7 +98,7 @@ The echo tag renders the string value of an expression directly.
     {{: "Bar" }}
     {{= "Foo" }}
 
-The encoded and unencoded versions are identical, except that the escaped version additionally escapes the output (according to your settings) before rendering it.
+The encoded and unencoded versions are identical, except that the escaped version additionally encodes the output (according to your `@encode` setting) before rendering it.
 
 #### Render tag
 
