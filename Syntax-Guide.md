@@ -55,6 +55,7 @@ So, this is a valid template:
 * `{{: expr }}` Echo tag (encoded)
 * `{{= expr }}` Echo tag (unencoded)
 * `{{@Method expr}}` Render tag
+* `{{wrapif expr}}...{{body}}` Wrap-if tag
 
 #### Code Tag
 
@@ -111,3 +112,28 @@ The render tag is generally used to call another template in the same class:
 However, the render tag simply calls a method with the following arguments: the specified model, the current text writer, and the current indentation.
 
 Recursive templates are supported.
+
+#### Wrap-if tag
+
+The wrap-if tag allows you to conditionally surround text.
+
+    {{wrapif showBold}}
+        <b>
+            {{body}}
+                This is conditionally bold.
+            {{/body}}
+        </b>
+    {{/wrapif}}
+
+
+This results in one of these outputs.
+
+This is the result if `showBold` is true:
+
+    <b>
+        This is conditionally bold.
+    </b>
+
+Whereas this results otherwise:
+
+    This is conditionally bold.
