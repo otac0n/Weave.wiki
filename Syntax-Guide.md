@@ -92,6 +92,10 @@ The each tag allows iteration over an enumerable collection.
         {{/each}}
     </table>
 
+The `{{delimit}}` section is supported to allow output between elements.
+
+    {{each tag in model.Tags}}{{@RenderTagLink tag}}{{delimit}}, {{none}}(no tags){{/each}}
+
 #### Echo tag
 
 The echo tag renders the string value of an expression directly.
