@@ -6,6 +6,8 @@ A Weave template consists of a text file with two sections, in order:
 1. The settings.
 2. The template.
 
+If a file named `_config.weave` exists in the same directory, the settings section of this file will be used as defaults.
+
 Settings
 --------
 
